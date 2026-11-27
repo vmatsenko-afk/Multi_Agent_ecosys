@@ -1,0 +1,19 @@
+{
+  "scenario": "publish",
+  "last_node": "Approval Gate and Publish",
+  "status": "dry_run",
+  "nodes": {
+    "Publish Webhook": [
+      "success"
+    ],
+    "Mock Publish Input": [
+      "success"
+    ],
+    "Validate Publish Request": [
+      "success"
+    ],
+    "Approval Gate and Publish": [
+      "success"
+    ]
+  }
+}

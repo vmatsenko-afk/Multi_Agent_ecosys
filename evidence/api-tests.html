@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>API tests</title><style>body{font:16px/1.5 system-ui;background:#eef2f7;color:#152438;margin:0;padding:36px}main{max-width:1250px;margin:auto}h1{font-size:30px;margin:8px 0}h2{font-size:20px}p{max-width:1100px}.tag{color:#08754f;font-weight:700}.panel{background:white;border:1px solid #d4dde9;border-radius:12px;padding:22px;margin:18px 0}pre{font:13px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e6ed}small{color:#52647a}</style><main><small>FINTECH CONTENT AUTOMATION / SUBMISSION EVIDENCE</small><h1>API tests</h1><p>Fresh execution captured 2026-11-17T17:43:30-07:00. Raw output is included as api-tests.txt.</p><section class="panel"><h2 class="tag">Command completed successfully (exit code 0)</h2><pre>============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0 -- C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_api.py::test_health_and_auth PASSED
+tests/test_api.py::test_agent_handoffs_and_slack PASSED
+tests/test_api.py::test_human_gate_and_dry_run PASSED
+tests/test_api.py::test_guardrails_block[guaranteed returns] PASSED
+tests/test_api.py::test_guardrails_block[risk-free investments] PASSED
+tests/test_api.py::test_guardrails_block[Earn 99% returns] PASSED
+tests/test_api.py::test_digest_rejection_and_missing_post PASSED
+tests/test_api.py::test_provider_failure_does_not_fallback PASSED
+tests/test_api.py::test_expired_approval PASSED
+tests/test_api.py::test_mock_origin_remains_unpublishable_after_mode_switch PASSED
+tests/test_api.py::test_llm_handoffs PASSED
+tests/test_api.py::test_live_adapter_and_duplicate_protection[success] PASSED
+tests/test_api.py::test_live_adapter_and_duplicate_protection[timeout] PASSED
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 1.10s ========================
+</pre></section></main>

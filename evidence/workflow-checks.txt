@@ -1,0 +1,14 @@
+✔ content-creation: valid graph, authentication and safe defaults (2.5667ms)
+✔ publish-approved: valid graph, authentication and safe defaults (0.794ms)
+✔ Brand Config locks brand and accepts topic (1.3979ms)
+✔ Compose Final rejects invalid agent output (3.0504ms)
+✔ Publishing defaults to dry run and validates boolean (2.759ms)
+✔ Approval Gate stops and exposes review reference (1.5369ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.4321

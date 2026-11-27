@@ -1,0 +1,99 @@
+{
+  "name": "Fintech • Publish approved content",
+  "nodes": [
+    {
+      "id": "publish-webhook",
+      "name": "Publish Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "fintech-publish",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_WEBHOOK_CREDENTIAL",
+          "name": "Content Webhook Key"
+        }
+      }
+    },
+    {
+      "id": "validate-publish-request",
+      "name": "Validate Publish Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const b=$json.body ?? {};\nif(typeof b.post_id !== 'string' || !b.post_id) throw new Error('post_id required');\nif(b.dry_run !== undefined && typeof b.dry_run !== 'boolean') throw new Error('dry_run must be boolean');\nreturn [{json:{post_id:b.post_id,dry_run:b.dry_run ?? true}}];"
+      }
+    },
+    {
+      "id": "approval-gate-and-publish",
+      "name": "Approval Gate and Publish",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "http://microservice:8000/publish",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "timeout": 200000
+        }
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "CONFIGURE_SERVICE_CREDENTIAL",
+          "name": "Microservice API Key"
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Publish Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Publish Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Publish Request": {
+      "main": [
+        [
+          {
+            "node": "Approval Gate and Publish",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

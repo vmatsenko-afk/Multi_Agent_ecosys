@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-18T10:55:15-07:00",
+  "channel": "#vmatsenko-microservice_content",
+  "workflow_id": "slack-channel-test",
+  "generation_mode": "mock",
+  "slack": {
+    "status": "sent",
+    "post_id": "1211d5ec-4c4f-46ff-ae09-eb36337ac766"
+  },
+  "final_status": "awaiting_human_approval",
+  "linkedin_posted": false,
+  "post_id": "1211d5ec-4c4f-46ff-ae09-eb36337ac766",
+  "nodes": {
+    "Manual Trigger": [
+      "success"
+    ],
+    "Brand Config": [
+      "success"
+    ],
+    "AutoGen Microservice": [
+      "success"
+    ],
+    "Compose Final": [
+      "success"
+    ],
+    "Guardrails Passed": [
+      "success"
+    ],
+    "Slack Dry Run": [
+      "success"
+    ],
+    "Approval Gate": [
+      "success"
+    ]
+  },
+  "message_url": "https://vmatsenkogmai-o033119.slack.com/archives/C0CHF6EUL3D/p1795024548477999",
+  "visually_verified": true,
+  "screenshot": "screenshots/07-slack-channel-test.png"
+}

@@ -1,0 +1,11 @@
+# Design reflection
+
+The main design decision was to separate orchestration from content generation. n8n manages the workflow and makes each stage visible, while FastAPI owns the agent handoffs, content validation, approval state, and publishing adapters. The microservice uses an AutoGen-inspired sequence of specialized ideation, drafting, and hashtag roles rather than the AutoGen SDK. This keeps the course implementation smaller and easier to inspect, but provides less of the framework's conversation management and agent tooling.
+
+For a fintech organization, efficiency must be balanced with control over public claims. Deterministic checks flag prohibited phrases, long posts, and numeric percentage claims. A separate reviewer key and a digest of the exact content bind approval to a specific post. The workflow ends at a review gate, and publishing checks approval again. These checks support human review; they do not establish factual accuracy or regulatory compliance.
+
+Environment setup created practical challenges: Python aliases were unusable, npm was unavailable, and n8n initially lacked its native SQLite driver. An isolated Python environment and a local n8n installation resolved these issues. Testing progressed from component checks to three successful n8n CLI scenarios: normal creation, blocked content, and approved dry-run publishing.
+
+Mock mode and dry-run defaults made testing repeatable without paid model calls or accidental external posts. On November 18, a separate n8n channel-test workflow successfully delivered one labeled mock post to `#vmatsenko-microservice_content`, then stopped at the approval gate. This validated the real Slack adapter while keeping LinkedIn disabled. Live model quality and LinkedIn permissions still need account-backed acceptance tests. Evidence includes rendered CLI reports and an actual Slack channel screenshot; editor-based Execute Step checks remain outstanding.
+
+SQLite is adequate for a single-instance demonstration. A production version would need per-person reviewer authentication, source-backed claim checking, a shared database, and a durable publishing outbox. Ambiguous publishing failures are deliberately held for reconciliation to reduce duplicate-post risk.

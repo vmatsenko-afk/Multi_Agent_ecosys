@@ -1,0 +1,28 @@
+{
+  "scenario": "creation",
+  "last_node": "Approval Gate",
+  "status": "awaiting_human_approval",
+  "nodes": {
+    "Manual Trigger": [
+      "success"
+    ],
+    "Brand Config": [
+      "success"
+    ],
+    "AutoGen Microservice": [
+      "success"
+    ],
+    "Compose Final": [
+      "success"
+    ],
+    "Guardrails Passed": [
+      "success"
+    ],
+    "Slack Dry Run": [
+      "success"
+    ],
+    "Approval Gate": [
+      "success"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "scenario": "blocked",
+  "last_node": "Blocked Content",
+  "status": "blocked",
+  "nodes": {
+    "Manual Trigger": [
+      "success"
+    ],
+    "Brand Config": [
+      "success"
+    ],
+    "AutoGen Microservice": [
+      "success"
+    ],
+    "Compose Final": [
+      "success"
+    ],
+    "Guardrails Passed": [
+      "success"
+    ],
+    "Blocked Content": [
+      "success"
+    ]
+  }
+}

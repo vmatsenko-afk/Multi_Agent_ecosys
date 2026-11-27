@@ -1,0 +1,28 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.14, pytest-8.3.5, pluggy-1.7.0 -- C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_api.py::test_health_and_auth PASSED
+tests/test_api.py::test_agent_handoffs_and_slack PASSED
+tests/test_api.py::test_human_gate_and_dry_run PASSED
+tests/test_api.py::test_guardrails_block[guaranteed returns] PASSED
+tests/test_api.py::test_guardrails_block[risk-free investments] PASSED
+tests/test_api.py::test_guardrails_block[Earn 99% returns] PASSED
+tests/test_api.py::test_digest_rejection_and_missing_post PASSED
+tests/test_api.py::test_provider_failure_does_not_fallback PASSED
+tests/test_api.py::test_expired_approval PASSED
+tests/test_api.py::test_mock_origin_remains_unpublishable_after_mode_switch PASSED
+tests/test_api.py::test_llm_handoffs PASSED
+tests/test_api.py::test_live_adapter_and_duplicate_protection[success] PASSED
+tests/test_api.py::test_live_adapter_and_duplicate_protection[timeout] PASSED
+
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\AgenticAI_Course\Project_2\Vmatsenko_Multiagent\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 13 passed, 1 warning in 1.10s ========================
